@@ -1,3 +1,9 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using MVCProject.BLL.Interfaces;
+using MVCProject.BLL.Repositories;
+using MVCProject.DAL.Data.Contexts;
+
 namespace MVCProject.PL
 {
     public class Program
@@ -8,7 +14,10 @@ namespace MVCProject.PL
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();//Register Bult-in   MVC Services 
-
+            builder.Services.AddScoped<IDepartmentRepository,DepartmentRepository>();// ALlow DI for Department Repository
+            builder.Services.AddDbContext<CompanyDbContext>(option=> {
+                option.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
