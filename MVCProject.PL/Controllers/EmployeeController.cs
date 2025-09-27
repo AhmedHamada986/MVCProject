@@ -1,4 +1,5 @@
 ﻿    using Microsoft.AspNetCore.Mvc;
+using Microsoft.DotNet.Scaffolding.Shared.Messaging;
 using MVCProject.BLL.Interfaces;
 using MVCProject.DAL.Models;
 using MVCProject.PL.Dtos;
@@ -8,22 +9,34 @@ namespace MVCProject.PL.Controllers
     public class EmployeeController : Controller
     {
         private readonly IEmployeeRepository _employeeRepository;
+        private readonly IDepartmentRepository _departmentRepository;
+
         //Ask CLR to Create object from DepartmentRepository 
-        public EmployeeController(IEmployeeRepository employeeRepository)
+        public EmployeeController(IEmployeeRepository employeeRepository,IDepartmentRepository departmentRepository)
         {
             _employeeRepository = employeeRepository;
+            _departmentRepository = departmentRepository;
         }
         [HttpGet]//Get : 
         public IActionResult Index()
         {
-
             var empolyees = _employeeRepository.GetAll();
+            //Dictionary : key + Value 3 Property 
+            //ViewData : Transfer Extra information from Controller (Action ) to View 
+            //ViewData["Message"] = "Hello From ViewData";
+            //ViewBag  : Transfer Extra informatin from Controller (Action )   to View 
+            //TempData : 
+            //ViewBag.Message = "Hello from View Bag";
+
+            //ViewBag.Message = new {Message= "Hello From View Bag " };
             return View(empolyees);
+         
         }
         [HttpGet]
         public IActionResult Create()
         {
-
+           var department = _departmentRepository.GetAll();
+            ViewData["departments"] = department;
             return View();
         }
 
@@ -49,8 +62,9 @@ namespace MVCProject.PL.Controllers
                 var count = _employeeRepository.Add(employee);
                 if (count > 0)
                 {
+                    TempData["Message"] = "Employee is created "; 
                     return RedirectToAction(nameof(Index));
-                }
+                } 
             }
             return View(model);
         }
