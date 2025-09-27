@@ -15,6 +15,7 @@ namespace MVCProject.PL
             // Add services to the container.
             builder.Services.AddControllersWithViews();//Register Bult-in   MVC Services 
             builder.Services.AddScoped<IDepartmentRepository,DepartmentRepository>();// ALlow DI for Department Repository
+            builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
             builder.Services.AddDbContext<CompanyDbContext>(option=> {
                 option.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });

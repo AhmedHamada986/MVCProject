@@ -21,7 +21,7 @@
                 <th>Update  </th>
                 <th>Delete  </th>
             </tr>
-
+             
         </thead>
         <tbody>
 
@@ -31,9 +31,9 @@
                     <td> @i.Code </td>
                     <td> @i.Name </td>
                     <td> @i.CreateAt </td>
-                    <td><a asp-action="Details" asp-controller="" class="btn btn-warning">Details</a></td>
-                    <td><a asp-action="Edit" asp-controller="" class="btn btn-success">Update</a></td>
-                    <td><a asp-action="Delete" asp-controller="" class="btn btn-danger">Delete</a></td>
+                    <td><a asp-action="Details" asp-route-id="@i.Id" class="btn btn-warning">Details</a></td>
+                    <td><a asp-action="Edit" asp-route-id="@i.Id" class="btn btn-success">Update</a></td>
+                    <td><a asp-action="Delete" asp-route-id="@i.Id" class="btn btn-danger">Delete</a></td>
                 </tr>
 
 
