@@ -26,5 +26,6 @@ namespace MVCProject.DAL.Data.Contexts
         //    optionsBuilder.UseSqlServer("Server = . ; DataBase =MVCProject; Trusted_Connection=true;TrustServerCertificate=True");
         //}
         public DbSet<Department> Departments { get; set; }
+        public DbSet<Employee> Employees { get; set; }
     }
 }
