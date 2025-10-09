@@ -25,15 +25,14 @@
         </thead>
         <tbody>
 
-            @foreach (var i in Model)
+            @foreach (var item in Model)
             {
                 <tr>
-                    <td> @i.Code </td>
-                    <td> @i.Name </td>
-                    <td> @i.CreateAt </td>
-                    <td><a asp-action="Details" asp-route-id="@i.Id" class="btn btn-warning">Details</a></td>
-                    <td><a asp-action="Edit" asp-route-id="@i.Id" class="btn btn-success">Update</a></td>
-                    <td><a asp-action="Delete" asp-route-id="@i.Id" class="btn btn-danger">Delete</a></td>
+                    <td> @item.Code </td>
+                    <td> @item.Name </td>
+                    <td> @item.CreateAt </td>
+                    <partial name="_ButtonPartialView" model="@item.Id" />
+
                 </tr>
 
 
