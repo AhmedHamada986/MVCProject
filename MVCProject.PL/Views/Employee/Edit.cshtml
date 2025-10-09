@@ -1,4 +1,4 @@
-﻿@model Employee
+﻿ @model CreateEmployeeDto
 @{
     ViewData["Title"] = "Edit";
 }
@@ -6,56 +6,8 @@
 <h1>Edit Employee  </h1><br /><br />  
 
 <form asp-action="Edit">
-    <div class="my-3">
-        <label asp-for="Name" class="col-form-label"></label>
-        <input asp-for="Name" class="form-control" />
-        <span asp-validation-for="Name" class="text-danger"> </span>
-    </div>
-    <div class="my-3">
-        <lable asp-for="Age" class="col-form-label"> Age</lable>
-        <input asp-for="Age" class="form-control" />
-        <span asp-validation-for="Age" class="text-danger"></span>
-    </div>
-    <div class="my-3">
-        <lable asp-for="Email" class="col-form-label">Email </lable>
-        <input asp-for="Email" class="form-control" />
-        <span asp-validation-for="Email" class="text-danger"></span>
-    </div>
-    <div class="my-3">
-        <lable asp-for="Address" class="col-form-label">Address </lable>
-        <input asp-for="Address" class="form-control" />
-        <span asp-validation-for="Address" class="text-danger"></span>
-    </div>
-    <div class="my-3">
-        <lable asp-for="Phone" class="col-form-label">Phone </lable>
-        <input asp-for="Phone" class="form-control" />
-        <span asp-validation-for="Phone" class="text-danger"></span>
-    </div>
-    <div class="my-3">
-        <lable asp-for="IsActive" class="col-form-label">IsActive </lable>
-        <input asp-for="IsActive" class="form-check" />
-        <span asp-validation-for="IsActive" class="text-danger"></span>
-    </div>
-    <div class="my-3">
-        <lable asp-for="IsDeleted" class="col-form-label">IsDeleted </lable>
-        <input asp-for="IsDeleted" class="form-check" />
-        <span asp-validation-for="IsDeleted" class="text-danger"></span>
-    </div>
-    <div class="my-3">
-        <lable asp-for="Salary" class="col-form-label">Salary </lable>
-        <input asp-for="Salary" class="form-check" />
-        <span asp-validation-for="Salary" class="text-danger"></span>
-    </div>
-    <div class="my-3">
-        <lable asp-for="HiringDate" class="col-form-label">HiringDate </lable>
-        <input asp-for="HiringDate" class="form-check" />
-        <span asp-validation-for="HiringDate" class="text-danger"></span>
-    </div>
-    <div class="my-3">
-        <lable asp-for="CreatAt" class="col-form-label">CreatAt </lable>
-        <input asp-for="CreatAt" class="form-check" />
-        <span asp-validation-for="CreatAt" class="text-danger"></span>
-    </div>
+    
+    <partial name="_CreateEditPartialView" />
     <div class="mt-1">
         <input type="submit" class="btn btn-success " value="Save" />
         <a asp-action="Index" class="btn btn-light">Back To List</a>
