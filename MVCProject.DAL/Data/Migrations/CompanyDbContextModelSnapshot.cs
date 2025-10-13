@@ -139,6 +139,9 @@ namespace MVCProject.DAL.Data.Migrations
                     b.Property<DateTime>("CreatAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<int?>("DepartmentId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -165,8 +168,25 @@ namespace MVCProject.DAL.Data.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("DepartmentId");
+
                     b.ToTable("Employees");
                 });
+
+ session5
+            modelBuilder.Entity("MVCProject.DAL.Models.Employee", b =>
+                {
+                    b.HasOne("MVCProject.DAL.Models.Department", "Department")
+                        .WithMany("Employees")
+                        .HasForeignKey("DepartmentId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Department");
+                });
+
+            modelBuilder.Entity("MVCProject.DAL.Models.Department", b =>
+                {
+                    b.Navigation("Employees");
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
@@ -350,6 +370,7 @@ namespace MVCProject.DAL.Data.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+ master
                 });
 #pragma warning restore 612, 618
         }
