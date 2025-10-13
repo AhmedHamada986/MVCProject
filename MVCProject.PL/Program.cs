@@ -1,8 +1,10 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using MVCProject.BLL.Interfaces;
 using MVCProject.BLL.Repositories;
 using MVCProject.DAL.Data.Contexts;
+using MVCProject.DAL.Models;
 
 namespace MVCProject.PL
 {
@@ -19,6 +21,14 @@ namespace MVCProject.PL
             builder.Services.AddDbContext<CompanyDbContext>(option=> {
                 option.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
+            builder.Services.AddIdentity<AppUser, IdentityRole>()
+                            .AddEntityFrameworkStores<CompanyDbContext>();
+            builder.Services.ConfigureApplicationCookie(config => {
+
+                config.LoginPath = "/Account/SignIn"; 
+          
+            
+            });
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -34,8 +44,9 @@ namespace MVCProject.PL
 
             app.UseRouting();
 
+            app.UseAuthentication();    
             app.UseAuthorization();
-
+            
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");

@@ -1,4 +1,5 @@
 ﻿using Humanizer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.DotNet.Scaffolding.Shared.Messaging;
 using MVCProject.BLL.Interfaces;
@@ -8,9 +9,11 @@ using MVCProject.PL.Dtos;
 
 namespace MVCProject.PL.Controllers
 {
-        //MVC Controller
+    //MVC Controller
+    [Authorize]
     public class DepartmentController : Controller
-    { 
+    {
+     
         private readonly IDepartmentRepository _departmentRepository;
         //Ask CLR to Create object from DepartmentRepository 
         public DepartmentController(IDepartmentRepository departmentRepository )
