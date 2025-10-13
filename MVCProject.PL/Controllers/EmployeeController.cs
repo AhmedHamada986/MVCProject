@@ -8,23 +8,28 @@ namespace MVCProject.PL.Controllers
     public class EmployeeController : Controller
     {
         private readonly IEmployeeRepository _employeeRepository;
+        private readonly IDepartmentRepository _departmentRepository;
+
         //Ask CLR to Create object from DepartmentRepository 
-        public EmployeeController(IEmployeeRepository employeeRepository)
+        public EmployeeController(IEmployeeRepository employeeRepository, IDepartmentRepository departmentRepository)
         {
             _employeeRepository = employeeRepository;
+            _departmentRepository = departmentRepository;
         }
         [HttpGet]//Get : 
         public IActionResult Index()
         {
 
             var empolyees = _employeeRepository.GetAll();
+           
             return View(empolyees);
         }
         [HttpGet]
         public IActionResult Create()
         {
-
-            return View();
+           var department = _departmentRepository.GetAll();
+            ViewBag["department"] = department;
+            return View(department);
         }
 
         [HttpPost]
