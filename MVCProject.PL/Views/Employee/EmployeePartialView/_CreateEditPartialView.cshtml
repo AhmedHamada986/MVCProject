@@ -1,4 +1,7 @@
-﻿ @model CreateEmployeeDto
+﻿ @model Employee
+@{
+    var Departments = new SelectList(ViewData["department"] as IEnumerable<Department>, "Id", "Name");
+}
 <div class="my-3">
         <label asp-for="Name" class="col-form-label"></label>
         <input asp-for="Name" class="form-control" />
@@ -48,4 +51,12 @@
         <lable asp-for="CreatAt" class="col-form-label">CreatAt </lable>
         <input asp-for="CreatAt" class="form-check" />
         <span asp-validation-for="CreatAt" class="text-danger"></span>
+    </div> 
+    <div class="my-3">
+        <lable asp-for="DepartmentId" class="col-form-label">CreatAt </lable>
+       <select asp-for="DepartmentId" asp-items="Departments">
+
+         
+       </select>
+       
     </div> 

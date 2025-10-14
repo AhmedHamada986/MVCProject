@@ -25,25 +25,25 @@ namespace MVCProject.PL.Controllers
         {
 
             var empolyees = _employeeRepository.GetAll();
- session5
+
            
 
             // Dictionary : 3 Property 
             // 1.ViewData : Transfer Extra Information from Controller(Action) to View 
             //ViewData["Message"] = "Hello From ViewData ";
             // 2.ViewBag  : Transfer Extra Information from Controller (Action )to View 
-            ViewBag.Message = "Hello form View Bag";
+            //ViewBag.Message = "Hello form View Bag";
 
             // 3.TempData : 
- master
+
             return View(empolyees);
         }
         [HttpGet]
         public IActionResult Create()
         {
-           var department = _departmentRepository.GetAll();
-            ViewBag["department"] = department;
-            return View(department);
+            var department = _departmentRepository.GetAll();
+            ViewData["department"] = department;
+            return View();
         }
 
         [HttpPost]
