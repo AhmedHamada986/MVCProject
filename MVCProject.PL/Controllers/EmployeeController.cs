@@ -12,16 +12,22 @@ namespace MVCProject.PL.Controllers
     {
         
         private readonly IEmployeeRepository _employeeRepository;
+        private readonly IDepartmentRepository _departmentRepository;
+
         //Ask CLR to Create object from DepartmentRepository 
-        public EmployeeController(IEmployeeRepository employeeRepository)
+        public EmployeeController(IEmployeeRepository employeeRepository, IDepartmentRepository departmentRepository)
         {
             _employeeRepository = employeeRepository;
+            _departmentRepository = departmentRepository;
         }
         [HttpGet]//Get : 
         public IActionResult Index()
         {
 
             var empolyees = _employeeRepository.GetAll();
+ session5
+           
+
             // Dictionary : 3 Property 
             // 1.ViewData : Transfer Extra Information from Controller(Action) to View 
             //ViewData["Message"] = "Hello From ViewData ";
@@ -29,13 +35,15 @@ namespace MVCProject.PL.Controllers
             ViewBag.Message = "Hello form View Bag";
 
             // 3.TempData : 
+ master
             return View(empolyees);
         }
         [HttpGet]
         public IActionResult Create()
         {
-
-            return View();
+           var department = _departmentRepository.GetAll();
+            ViewBag["department"] = department;
+            return View(department);
         }
 
         [HttpPost]
